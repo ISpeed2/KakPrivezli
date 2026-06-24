@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>КАК ВЫ ЭТО ПРИВЕЗЛИ?</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+
+<!-- ===== Экран: Каталог ===== -->
+<section id="screen-catalog" class="screen active">
+  <div class="search">
+    <input id="search" type="text" placeholder="Искать по магазину">
+  </div>
+
+  <div class="block-head">
+    <h2>Категории</h2>
+    <span id="cat-toggle" class="toggle">Развернуть ▾</span>
+  </div>
+  <div id="categories" class="chips collapsed"></div>
+
+  <h2 class="block-head solo">Каталог</h2>
+  <div id="catalog" class="grid"></div>
+</section>
+
+<!-- ===== Экран: Карточка товара ===== -->
+<section id="screen-product" class="screen">
+  <div id="product-body"></div>
+</section>
+
+<!-- ===== Экран: Корзина ===== -->
+<section id="screen-cart" class="screen">
+  <div class="cart-head">
+    <div>
+      <h2>Корзина</h2>
+      <p id="cart-summary" class="muted"></p>
+    </div>
+    <button id="cart-clear" class="icon-btn" title="Очистить">🗑</button>
+  </div>
+  <div id="cart-items"></div>
+
+  <div id="cart-bottom" class="cart-bottom">
+    <button id="promo-btn" class="btn btn-blue">Ввести промокод</button>
+    <div id="promo-row" class="promo-row hidden">
+      <input id="promo-input" type="text" placeholder="Промокод">
+      <button id="promo-apply" class="btn-mini">ОК</button>
+    </div>
+    <div class="totals">
+      <div class="row"><span>Стоимость товаров:</span><span id="sum-goods">0 ₽</span></div>
+      <div class="row" id="discount-row"><span>Скидка:</span><span id="sum-discount">0 ₽</span></div>
+      <div class="row total"><span>Итого:</span><span id="sum-total">0 ₽</span></div>
+    </div>
+
+    <h3 class="form-title">Покупатель</h3>
+    <label class="field">
+      <span>Напишите ваше Имя</span>
+      <input id="f-name" type="text" placeholder="Напишите ваше Имя">
+      <em class="err" data-for="name">Некорректное имя</em>
+    </label>
+    <label class="field">
+      <span>Напишите ваш телефон</span>
+      <input id="f-phone" type="tel" placeholder="+7" value="+7">
+      <em class="err" data-for="phone">Некорректный номер телефона</em>
+    </label>
+    <label class="field">
+      <span>Напишите адрес</span>
+      <textarea id="f-address" placeholder="Напишите адрес"></textarea>
+      <em class="err" data-for="address">Некорректный адрес</em>
+    </label>
+    <label class="field">
+      <span>Напишите комментарий</span>
+      <textarea id="f-comment" placeholder="Напишите комментарий"></textarea>
+    </label>
+
+    <button id="checkout" class="btn btn-blue big">Оформить заказ</button>
+  </div>
+
+  <div id="cart-empty" class="empty hidden">Корзина пуста 🧺</div>
+</section>
+
+<!-- ===== Экран: Профиль ===== -->
+<section id="screen-profile" class="screen">
+  <h2 id="profile-name" class="profile-name">Профиль</h2>
+  <div class="profile-list">
+    <div class="profile-row"><span>📦 Мои заказы</span><span class="chev">›</span></div>
+    <div class="profile-row" data-go="fav"><span>💙 Мои избранные товары</span><span class="chev">›</span></div>
+    <div class="profile-row"><span>📰 Акции и новости</span><span class="chev">›</span></div>
+  </div>
+  <h3 id="fav-title" class="fav-title hidden">Избранное</h3>
+  <div id="fav-list" class="grid hidden"></div>
+</section>
+
+<!-- ===== Экран благодарности после заказа ===== -->
+<div id="thanks" class="thanks hidden">
+  <div class="thanks-box">
+    <div class="thanks-check">✓</div>
+    <h2>Заказ принят!</h2>
+    <p id="thanks-text">Спасибо за заказ. Мы свяжемся с вами для подтверждения.</p>
+    <button id="thanks-close" class="btn btn-blue big">Готово</button>
+  </div>
+</div>
+
+<!-- ===== Нижняя навигация ===== -->
+<nav class="tabbar">
+  <button class="tab active" data-tab="catalog">🏠<span>Каталог</span></button>
+  <button class="tab" data-tab="cart">🛒<span>Корзина</span><i id="cart-badge" class="badge hidden">0</i></button>
+  <button class="tab" data-tab="profile">👤<span>Профиль</span></button>
+</nav>
+
+<script src="app.js?v=6"></script>
+</body>
+</html>
